@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - AgroLegal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        body { background-color: #f4f6f8; padding: 20px; min-height: 100vh; }
+        .admin-container { max-width: 800px; margin: 0 auto; }
+        .admin-card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        
+        .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; }
+        .tab-btn { padding: 10px 20px; border: none; background: #e0e0e0; border-radius: 8px; cursor: pointer; font-weight: bold; color: #555; white-space: nowrap; }
+        .tab-btn.active { background: var(--primary); color: white; }
+        .tab-view { display: none; }
+        .tab-view.active { display: block; }
+
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; }
+        
+        /* Lista */
+        .loc-item { background: white; border: 1px solid #eee; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .tag-cat { font-size: 0.7rem; text-transform: uppercase; background: #eee; padding: 2px 5px; border-radius: 4px; }
+        
+        .item-actions button { margin-left: 5px; cursor: pointer; border: none; background: none; }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000;
+        }
+        .modal-box { background: white; padding: 25px; border-radius: 16px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <h2 style="color: var(--primary); text-align: center; margin-bottom: 20px;">Painel de Controle</h2>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="showTab('materiais')">Materiais</button>
+            <button class="tab-btn" onclick="showTab('locais')">Escritórios (Mapa)</button>
+            <button class="tab-btn" onclick="showTab('mensagens')">Mensagens</button>
+        </div>
+
+        <div id="view-materiais" class="tab-view active">
+            <div class="admin-card">
+                <h3>Novo Material</h3>
+                <form id="uploadForm">
+                    <input type="hidden" name="action" value="upload">
+                    <input type="text" name="titulo" class="form-control" placeholder="Título" required>
+                    <input type="text" name="descricao" class="form-control" placeholder="Descrição">
+                    <input type="file" name="arquivo" class="form-control" required>
+                    <button type="submit" class="btn-full" id="uploadBtn">Enviar</button>
+                </form>
+            </div>
+            <div id="itemsContainer"></div>
+        </div>
+
+        <div id="view-locais" class="tab-view">
+            <div class="admin-card">
+                <h3>Cadastrar Novo Escritório</h3>
+                <form id="locForm">
+                    <input type="hidden" name="action" value="save_location">
+                    
+                    <label>Nome do Local</label>
+                    <input type="text" name="nome" class="form-control" placeholder="Ex: Sindicato Rural" required>
+                    
+                    <label>Categoria</label>
+                    <select name="categoria" class="form-control">
+                        <option value="sindicato">Sindicato Rural</option>
+                        <option value="emater">EMATER / Escritório</option>
+                        <option value="secretaria">Secretaria de Agricultura</option>
+                    </select>
+
+                    <label>Responsável</label>
+                    <input type="text" name="responsavel" class="form-control">
+
+                    <label>WhatsApp</label>
+                    <input type="tel" name="whatsapp" class="form-control">
+
+                    <label>Cidade</label>
+                    <input type="text" name="cidade" class="form-control">
+
+                    <label>Link do Mapa</label>
+                    <input type="url" name="link_mapa" class="form-control" required>
+
+                    <button type="submit" class="btn-full">Salvar Local</button>
+                </form>
+            </div>
+            <h4>Locais Cadastrados</h4>
+            <div id="locContainer">Carregando...</div>
+        </div>
+
+        <div id="view-mensagens" class="tab-view">
+            <div id="msgContainer"></div>
+        </div>
+    </div>
+
+    <div id="editLocModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Editar Escritório</h3>
+            <form id="editLocForm">
+                <input type="hidden" name="action" value="edit_location">
+                <input type="hidden" name="id" id="editLocId">
+
+                <label>Nome</label>
+                <input type="text" name="nome" id="editLocNome" class="form-control" required>
+                
+                <label>Categoria</label>
+                <select name="categoria" id="editLocCat" class="form-control">
+                    <option value="sindicato">Sindicato Rural</option>
+                    <option value="emater">EMATER / Escritório</option>
+                    <option value="secretaria">Secretaria de Agricultura</option>
+                </select>
+
+                <label>Responsável</label>
+                <input type="text" name="responsavel" id="editLocResp" class="form-control">
+
+                <label>WhatsApp</label>
+                <input type="tel" name="whatsapp" id="editLocWhats" class="form-control">
+
+                <label>Cidade</label>
+                <input type="text" name="cidade" id="editLocCidade" class="form-control">
+
+                <label>Link Mapa</label>
+                <input type="url" name="link_mapa" id="editLocLink" class="form-control" required>
+
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn-outline" onclick="document.getElementById('editLocModal').style.display='none'">Cancelar</button>
+                    <button type="submit" class="btn-full">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showTab(t) {
+            document.querySelectorAll('.tab-view').forEach(v=>v.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+            document.getElementById('view-'+t).classList.add('active');
+            event.target.classList.add('active');
+            if(t==='mensagens') loadMsgs();
+            if(t==='locais') loadLocais();
+            if(t==='materiais') loadItems();
+        }
+
+        // --- GERAL ---
+        async function del(action, id) {
+            if(!confirm('Apagar?')) return;
+            const fd = new FormData(); fd.append('action', action); fd.append('id', id);
+            await fetch('api.php', {method:'POST', body:fd});
+            if(action.includes('location')) loadLocais();
+            else if(action.includes('message')) loadMsgs();
+            else loadItems();
+        }
+
+        // --- MATERIAIS ---
+        async function loadItems() {
+            const res = await fetch('api.php');
+            const data = await res.json();
+            document.getElementById('itemsContainer').innerHTML = data.map(i => `
+                <div class="loc-item"><div><strong>${i.titulo}</strong></div><button onclick="del('delete', '${i.id}')" style="color:red;border:none;">Excluir</button></div>`).join('');
+        }
+        document.getElementById('uploadForm').onsubmit = async (e) => {
+            e.preventDefault(); await fetch('api.php', {method:'POST', body:new FormData(e.target)});
+            e.target.reset(); loadItems(); alert('Salvo!');
+        };
+
+        // --- LOCAIS (EDITAR/EXCLUIR) ---
+        let locaisCache = []; // Cache para facilitar edição
+
+        async function loadLocais() {
+            const res = await fetch('api.php?type=locations');
+            locaisCache = await res.json();
+            const container = document.getElementById('locContainer');
+            if(locaisCache.length===0) { container.innerHTML = '<p>Nenhum local.</p>'; return; }
+            
+            container.innerHTML = locaisCache.map(l => `
+                <div class="loc-item">
+                    <div>
+                        <strong>${l.nome}</strong> <span class="tag-cat">${l.categoria}</span><br>
+                        <small>${l.cidade}</small>
+                    </div>
+                    <div class="item-actions">
+                        <button onclick="openEditLoc('${l.id}')" style="color:#1976D2;"><span class="material-icons-round">edit</span></button>
+                        <button onclick="del('delete_location', '${l.id}')" style="color:red;"><span class="material-icons-round">delete</span></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openEditLoc(id) {
+            const l = locaisCache.find(item => item.id === id);
+            if(!l) return;
+            
+            document.getElementById('editLocId').value = l.id;
+            document.getElementById('editLocNome').value = l.nome;
+            document.getElementById('editLocCat').value = l.categoria;
+            document.getElementById('editLocResp').value = l.responsavel;
+            document.getElementById('editLocWhats').value = l.whatsapp;
+            document.getElementById('editLocCidade').value = l.cidade;
+            document.getElementById('editLocLink').value = l.link_mapa;
+            
+            document.getElementById('editLocModal').style.display = 'flex';
+        }
+
+        document.getElementById('locForm').onsubmit = async (e) => {
+            e.preventDefault(); await fetch('api.php', {method:'POST', body:new FormData(e.target)});
+            e.target.reset(); loadLocais(); alert('Cadastrado!');
+        };
+
+        document.getElementById('editLocForm').onsubmit = async (e) => {
+            e.preventDefault(); await fetch('api.php', {method:'POST', body:new FormData(e.target)});
+            document.getElementById('editLocModal').style.display = 'none';
+            loadLocais(); alert('Atualizado!');
+        };
+
+        // --- MENSAGENS ---
+        async function loadMsgs() {
+            const res = await fetch('api.php?type=messages');
+            const data = await res.json();
+            document.getElementById('msgContainer').innerHTML = data.map(m => `
+                <div style="background:white;padding:15px;margin-bottom:10px;border-radius:8px;">
+                    <strong>${m.nome}</strong> (${m.whatsapp})<br>${m.duvida}
+                    <br><button onclick="del('delete_message', '${m.id}')" style="color:red;border:none;background:none;font-size:0.8rem;">Apagar</button>
+                </div>
+            `).join('');
+        }
+
+        loadItems();
+    </script>
+</body>
+</html>

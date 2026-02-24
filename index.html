@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Regularizar, Produzir, Prosperar</title>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <meta name="theme-color" content="#2E7D32">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta property="og:title" content="Regularizar, Produzir, Prosperar">
+    <meta property="og:description" content="Guia prático para o produtor rural: Calculadora de Reserva Legal, Mapas de Sindicatos e Regularização (CAR/PRA).">
+    <meta property="og:image" content="https://regularizaragro.hlumio.com/logo.png"> <meta property="og:url" content="https://regularizaragro.hlumio.com">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+</head>
+<body>
+
+    <div id="installContainer" class="install-bar" style="display: none;">
+        <div class="install-content">
+            <img src="icon.png" alt="App Icon" style="width: 40px; border-radius: 8px;">
+            <div>
+                <strong>Instalar Aplicativo</strong>
+                <small>Acesse offline e direto da tela inicial</small>
+            </div>
+        </div>
+        <button id="installBtn" class="btn-install">Baixar</button>
+        <button id="closeInstall" class="btn-close-install">×</button>
+    </div>
+
+    <header class="app-header">
+        <div class="header-content">
+            <a href="#" onclick="window.switchTab('tab-home')" style="text-decoration: none; display: flex; align-items: center;">
+                <img src="logo.png" alt="Regularizar Agro" class="app-logo">
+            </a>
+            <button class="icon-btn"><span class="material-icons-round">notifications</span></button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        
+        <div id="tab-home" class="tab-content active">
+            <div class="welcome-card">
+                <h2>Olá, Produtor!</h2>
+                <p>Vamos regularizar sua propriedade hoje? Comece garantindo sua segurança jurídica.</p>
+                <button class="btn-primary" onclick="window.switchTab('tab-ferramentas')">
+                    <span class="material-icons-round">calculate</span> Simular Reserva Legal
+                </button>
+            </div>
+
+            <h3 class="section-label">Jornada de Regularização</h3>
+            <div class="scroll-h">
+                <div class="card-horizontal" onclick="window.switchTab('tab-trilhas')">
+                    <div class="icon-box green">🌿</div>
+                    <div class="card-info">
+                        <h4>1. Ambiental (CAR)</h4>
+                        <p>Obrigatório e essencial.</p>
+                    </div>
+                </div>
+                <div class="card-horizontal" onclick="window.switchTab('tab-trilhas')">
+                    <div class="icon-box brown">🚜</div>
+                    <div class="card-info">
+                        <h4>2. Fundiária</h4>
+                        <p>CCIR, ITR e Matrícula.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-label">Destaques</h3>
+            <div class="card-box">
+                <h4>Por que regularizar?</h4>
+                <p>A regularização garante acesso ao <strong>Plano Safra</strong>, crédito rural bancário e valoriza seu imóvel no mercado.</p>
+            </div>
+
+            <h3 class="section-label" style="text-align: center; margin-top: 30px;">Apoio Institucional</h3>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+                <div style="background: white; padding: 15px; border-radius: 12px; font-weight: bold; color: #555; box-shadow: 0 2px 5px rgba(0,0,0,0.05); flex: 1; text-align: center; border: 1px solid #eee;">
+                    Senar Goiás
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 12px; font-weight: bold; color: #555; box-shadow: 0 2px 5px rgba(0,0,0,0.05); flex: 1; text-align: center; border: 1px solid #eee;">
+                    Senar Mato Grosso
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-trilhas" class="tab-content">
+            <h2 class="page-title">Guia Prático</h2>
+            
+            <div class="card-highlight">
+                <div class="highlight-header">
+                    <span class="material-icons-round">star</span>
+                    <h3>Você é Pequeno Produtor?</h3>
+                </div>
+                <p>Se sua propriedade tem até <strong>4 Módulos Fiscais</strong> ou é Agricultura Familiar, você tem benefícios exclusivos:</p>
+                <ul class="benefit-list">
+                    <li>Regras mais flexíveis no PRA (Programa de Regularização Ambiental).</li>
+                    <li>Possibilidade de apoio técnico e financeiro do governo.</li>
+                    <li>Regra da "Escadinha" para recuperação de áreas consolidadas.</li>
+                </ul>
+            </div>
+
+            <div class="card-list">
+                <div class="card-item">
+                    <span class="tag">Passo 1: Ambiental</span>
+                    <h3>Cadastro Ambiental Rural (CAR)</h3>
+                    <p>É a identidade ambiental da sua propriedade. Sem ele, você não acessa crédito bancário.</p>
+                    <a href="https://www.gov.br/pt-br/servicos/inscrever-imovel-rural-no-cadastro-ambiental-rural-car" target="_blank" class="btn-text">Acessar Gov.br ></a>
+                </div>
+
+                <div class="card-item">
+                    <span class="tag">Passo 2: Fundiária</span>
+                    <h3>Regularização Fundiária</h3>
+                    <p>Transforme a posse em propriedade registrada. Garanta a escritura no Cartório de Registro de Imóveis.</p>
+                    <p class="small-text">Documentos Essenciais: CCIR, ITR e Georreferenciamento.</p>
+                </div>
+
+                <div class="card-item">
+                    <span class="tag">Passo 3: Regularizar Passivo</span>
+                    <h3>Programa de Regularização (PRA)</h3>
+                    <p>Se o CAR apontou falta de vegetação nativa, o PRA é o acordo para resolver sem multas. Você pode:</p>
+                    <div class="mini-options">
+                        <div class="opt"><strong>1. Recuperar:</strong> Plantar mudas ou permitir regeneração natural na sua terra.</div>
+                        <div class="opt"><strong>2. Compensar:</strong> Comprar Cotas de Reserva Ambiental (CRA) de outra área preservada.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-ferramentas" class="tab-content">
+            <h2 class="page-title">Ferramentas & Sistemas</h2>
+            
+            <div class="tool-card">
+                <div class="tool-header">
+                    <span class="material-icons-round">forest</span>
+                    <h3>Calc. Reserva Legal (Estimativa)</h3>
+                </div>
+                <div class="input-group">
+                    <label>Área Total (Hectares)</label>
+                    <input type="number" id="areaInput" placeholder="0.00">
+                </div>
+                <div class="input-group">
+                    <label>Bioma da Propriedade</label>
+                    <select id="biomaSelect">
+                        <option value="0.20">Outros Biomas / Caatinga (20%)</option>
+                        <option value="0.80">Amazônia - Floresta (80%)</option>
+                        <option value="0.35">Amazônia - Cerrado (35%)</option>
+                    </select>
+                </div>
+                <button id="calcBtn" class="btn-full">Calcular Agora</button>
+                <div id="result" class="result-box hidden">
+                    <p>Você precisa manter preservado:</p>
+                    <strong id="reservaValue">0 ha</strong>
+                    <p class="small-text">*Cálculo informativo base.</p>
+                </div>
+            </div>
+
+            <div class="card-box" style="margin-top: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <span class="material-icons-round" style="color: var(--primary);">folder_open</span>
+                    <h3 style="margin: 0; font-size: 1.1rem;">Materiais Disponíveis</h3>
+                </div>
+                
+                <div id="downloads-container">
+                    <p style="font-size:0.8rem; color:#888; text-align:center; padding:10px;">Carregando materiais...</p>
+                </div>
+            </div>
+
+            <h3 class="section-label">Sistemas do Governo</h3>
+            <div class="links-grid">
+                <a href="https://sigef.incra.gov.br/" target="_blank" class="link-btn">
+                    <span class="material-icons-round">public</span> 
+                    <span>SIGEF<br><small>(Georreferenciamento)</small></span>
+                </a>
+                <a href="https://cnir.serpro.gov.br/" target="_blank" class="link-btn">
+                    <span class="material-icons-round">sync</span> 
+                    <span>CNIR<br><small>(Integração Receita)</small></span>
+                </a>
+                <a href="https://sncr.serpro.gov.br/dcr/" target="_blank" class="link-btn">
+                    <span class="material-icons-round">assignment</span> 
+                    <span>DCR<br><small>(Declaração)</small></span>
+                </a>
+                <a href="https://www.gov.br/pt-br/servicos/emitir-o-certificado-de-cadastro-de-imovel-rural-ccir" target="_blank" class="link-btn">
+                    <span class="material-icons-round">description</span> 
+                    <span>CCIR<br><small>(Certificado Incra)</small></span>
+                </a>
+                <a href="https://www.gov.br/pt-br/servicos/inscrever-imovel-rural-no-cadastro-ambiental-rural-car" target="_blank" class="link-btn full-width">
+                    <span class="material-icons-round">eco</span> 
+                    <span>SICAR / CAR<br><small>(Cadastro Ambiental)</small></span>
+                </a>
+            </div>
+        </div>
+
+        <div id="tab-perfil" class="tab-content">
+            <div class="profile-header">
+                <div class="avatar-circle" style="background: transparent; padding: 0;">
+                    <img src="perfil.jpg" alt="Gabriela Cecília" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'; this.parentElement.style.background='#e0f2f1'; this.parentElement.innerText='GC';">
+                </div>
+                
+                <h3>Gabriela Cecília</h3>
+                <p>Engenheira Agrônoma | CNA Jovem</p>
+                <p class="bio-text">"Minha missão é desenvolver produtores mais fortes e um agro mais próspero, humano e sustentável."</p>
+            </div>
+            
+            <div class="about-card">
+                <h4>Sobre a Iniciativa</h4>
+                <p>O projeto <strong>Regularizar, Produzir, Prosperar</strong> nasceu da vivência prática para desburocratizar o acesso a crédito e segurança jurídica.</p>
+            </div>
+
+            <div class="form-box">
+                <h4><span class="material-icons-round" style="vertical-align: bottom;">help</span> Canal de Dúvidas</h4>
+                <p>Envie sua pergunta específica:</p>
+                <form class="simple-form">
+                    <input type="text" placeholder="Seu Nome" required>
+                    <input type="tel" placeholder="Seu WhatsApp (com DDD)" required>
+                    <textarea placeholder="Qual sua dúvida sobre regularização?" rows="3"></textarea>
+                    <button type="submit" class="btn-full">Enviar Pergunta</button>
+                </form>
+            </div>
+            
+            <br>
+            <button class="btn-outline">Encontrar Técnico no Mapa</button>
+            
+            <div class="footer-note">
+                <p>© 2025 Gabriela Cecília. CNA Jovem.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-target="tab-home">
+            <span class="material-icons-round">home</span>
+            <span class="nav-label">Início</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-trilhas">
+            <span class="material-icons-round">map</span>
+            <span class="nav-label">Trilhas</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-ferramentas">
+            <span class="material-icons-round">construction</span>
+            <span class="nav-label">Ferramentas</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-perfil">
+            <span class="material-icons-round">person</span>
+            <span class="nav-label">Perfil</span>
+        </a>
+    </nav>
+
+    <div id="mapModal" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:2000; align-items:center; justify-content:center;">
+        <div style="background:white; width:90%; max-width:400px; padding:25px; border-radius:16px; text-align:center; position:relative; max-height: 80vh; overflow-y: auto;">
+            
+            <button onclick="document.getElementById('mapModal').style.display='none'" style="position:absolute; top:10px; right:10px; border:none; background:none; font-size:1.5rem; cursor:pointer;">×</button>
+            <button id="mapBackBtn" style="position:absolute; top:15px; left:15px; border:none; background:none; cursor:pointer; display:none; color: #666;">
+                <span class="material-icons-round">arrow_back</span>
+            </button>
+
+            <h3 id="mapModalTitle" style="color:var(--primary); margin-bottom:10px; margin-top: 10px;">Encontrar Assistência</h3>
+            
+            <div id="mapCategories" style="display:grid; gap:10px;">
+                <p style="font-size:0.9rem; color:#666; margin-bottom:20px;">Selecione o tipo de técnico que você procura:</p>
+                
+                <button onclick="window.loadLocations('sindicato', 'Sindicatos Rurais')" class="btn-outline" style="width:100%; text-align:center; color:#333; border-color:#ccc; padding:15px;">
+                    📍 Sindicato Rural
+                </button>
+                <button onclick="window.loadLocations('emater', 'EMATER / Escritórios')" class="btn-outline" style="width:100%; text-align:center; color:#333; border-color:#ccc; padding:15px;">
+                    📍 EMATER / Escritório Local
+                </button>
+                <button onclick="window.loadLocations('secretaria', 'Secretarias de Agricultura')" class="btn-outline" style="width:100%; text-align:center; color:#333; border-color:#ccc; padding:15px;">
+                    📍 Secretaria de Agricultura
+                </button>
+            </div>
+
+            <div id="mapList" style="display:none;">
+                <div id="locationsResult" style="display:grid; gap:10px; margin-top:10px;"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

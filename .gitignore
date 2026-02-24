@@ -1,0 +1,18 @@
+# Arquivos de Dados (Sensíveis/Locais)
+database.json
+messages.json
+locations.json
+
+# Pasta de Uploads
+uploads/
+
+# Arquivos de Documentação Gerados
+checklist.pdf
+cartilha.pdf
+
+# Arquivos de Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
